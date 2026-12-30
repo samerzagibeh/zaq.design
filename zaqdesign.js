@@ -4,12 +4,12 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
 
             const email = btn.dataset.email || 'zaqdesign41@gmail.com';
-            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
-            const mailtoUrl = `mailto:${email}`;
+            const subject = btn.dataset.subject || 'طلب مشروع - ZAQDESIGN';
+            const body = btn.dataset.body || 'مرحباً فريق ZAQDESIGN، أود الاستفسار عن:';
+            const mailtoUrl = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
             const label = btn.querySelector('.gmail-label');
             const rect = btn.getBoundingClientRect();
 
-            // موجة ضغط (Effect)
             const ripple = document.createElement('span');
             ripple.className = 'gmail-ripple';
             const size = Math.max(rect.width, rect.height);
@@ -19,7 +19,6 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.appendChild(ripple);
             setTimeout(() => ripple.remove(), 550);
 
-            // الكبسة الأولى: تحوّل الزر إلى "إرسال" مع توهج
             if (btn.dataset.ready !== '1') {
                 btn.dataset.ready = '1';
                 btn.classList.add('is-triggered');
@@ -30,13 +29,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            // الكبسة الثانية (إرسال): يحوّل مباشرة إلى Gmail
-            const opened = window.open(gmailUrl, '_blank', 'noopener,noreferrer');
-            if (!opened) {
-                window.location.href = mailtoUrl;
-            }
+            window.location.href = mailtoUrl;
 
-            // إعادة الزر لحالته الطبيعية
             delete btn.dataset.ready;
             btn.classList.remove('is-triggered');
             if (label && btn.dataset.originalText) {
